@@ -294,3 +294,7 @@ footer{flex-wrap:wrap}
 .page-404 .code-404{font:800 clamp(64px,12vw,120px)/1 'Playfair Display',Georgia,serif;color:var(--red);margin:0 0 8px}
 .page-404{min-height:calc(100vh - 260px)}
 .legal-page.page-404 .cta{margin:18px auto 22px;max-width:320px;color:#fff;text-decoration:none}
+
+.article-cta-link{display:inline-block;text-decoration:none;cursor:pointer;color:#fff!important}
+.article-cta-link:hover{filter:brightness(1.08)}
+.article-cta-link:focus-visible{outline:3px solid var(--green);outline-offset:3px}
