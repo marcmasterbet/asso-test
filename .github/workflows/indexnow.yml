@@ -1,16 +1,23 @@
 name: IndexNow
 
 # Prévient Bing (et les autres moteurs compatibles IndexNow) après chaque
-# mise en ligne réussie en production sur Vercel.
+# mise en ligne sur uzta.fr. Vercel ne publie pas de « deployment » sur GitHub
+# pour ce dépôt : l'action part donc à chaque envoi sur main et attend que
+# Vercel ait mis le site à jour.
 on:
+  push:
+    branches: [main]
   deployment_status:
   workflow_dispatch:
 
 jobs:
   indexnow:
-    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
     steps:
+      - name: Attendre la mise en ligne Vercel
+        if: github.event_name == 'push'
+        run: sleep 150
       - name: Envoyer les pages du sitemap à IndexNow
         env:
           HOST: uzta.fr
